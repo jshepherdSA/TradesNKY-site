@@ -39,6 +39,50 @@ export type Insight = {
 
 export const INSIGHTS: Insight[] = [
   {
+    slug: "zion-christian-academy-build-chicken-coop",
+    category: "Program Spotlight",
+    title:
+      "Zion Christian Academy puts an innovative spin on TradesNKY’s BUILD curriculum",
+    excerpt:
+      "Middle school students at Zion Christian Academy in Florence put their BUILD lessons in measurement, safety and design to work on a chicken coop for the school’s agricultural program.",
+    date: "December 14, 2026",
+    dateTime: "2026-12-14",
+    imageSrc: "/images/zion-chicken-coop.jpg",
+    imageAlt:
+      "Four Zion Christian Academy students holding chickens in front of the wooden chicken coop built for their school",
+    body: [
+      {
+        type: "p",
+        text: "At Zion Christian Academy in Florence, middle school students brought their lessons from TradesNKY to life. The students applied what they learned about measurement, safety and design to create a chicken coop for their school’s agricultural program, something their community can use for years to come.",
+      },
+      {
+        type: "p",
+        text: "Students helped plan the coop’s design and put their classroom lessons into practice during construction. As they got started, their teachers saw lessons from the TradesNKY BUILD curriculum carrying over to the project.",
+      },
+      {
+        type: "p",
+        text: "“Our students were very aware of the safety protocols and measurements the minute they started with their projects,” Zion Agriculture and Trades Teacher, Liz Biddle said. “The TradesNKY curriculum has been an invaluable tool for our students. It is simple and easy to follow.”",
+      },
+      {
+        type: "p",
+        text: "TradesNKY’s BUILD curriculum is designed for all middle school students in both public and non-public schools. Students develop foundational skills in workplace safety, measurement, reading construction prints, problem-solving and engineering. Educators have the flexibility to teach those skills through projects that connect with their students’ interests and serve a purpose in their school community.",
+      },
+      {
+        type: "p",
+        text: "Students took on the role of “chicken tenders” for the project, caring for the chickens and learning through hands-on agricultural experiences. For the students who helped build it, the coop is a lasting example of how the skills they practiced in class can benefit their community.",
+      },
+      {
+        type: "p",
+        text: "“The TradesNKY Program applies real world math and gives our students exposure to many new pathways for careers,” said Zion Trades Teacher, Clay Cuzick.",
+      },
+      {
+        type: "p",
+        text: "At Zion, a project rooted in the school’s agricultural program gave students a reason to put math, safety and problem-solving to work. In another school, the project might look different. The flexibility is built into TradesNKY’s curriculum so educators can give students meaningful ways to use those same skills in the communities they know.",
+      },
+    ],
+  },
+
+  {
     slug: "inside-tradesnky-build-curriculum",
     category: "Program Spotlight",
     title:
@@ -158,7 +202,7 @@ export const INSIGHTS: Insight[] = [
       {
         type: "image",
         src: "/images/linknky-noah-wirth-classroom.jpg",
-        alt: "Teacher Noah Wirth leading his construction class at Campbell County Middle School",
+        alt: "A student walks past handwritten posters listing job-site roles, safety violations and fines in Noah Wirth’s construction classroom",
         caption:
           "Noah Wirth runs his construction classroom like a real job site. Photo by Lia Salvatierra | LINK nky",
       },
