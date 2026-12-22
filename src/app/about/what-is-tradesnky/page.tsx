@@ -400,6 +400,13 @@ export default function WhatIsTradesNkyPage() {
               experiences in the skilled trades. Students engage directly with
               industry professionals and employers to discover rewarding career
               pathways that are helping build the future of NKY.
+              <Link
+                href="/about/skillup"
+                className="mt-6 flex w-fit items-center gap-2 font-display font-bold text-button text-tnky-safety underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-white focus-visible:ring-offset-2 focus-visible:ring-offset-tnky-blue"
+              >
+                Learn more about skill UP
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </p>
 
             <div>

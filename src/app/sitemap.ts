@@ -19,6 +19,7 @@ const STATIC_ROUTES: Route[] = [
   { path: "/about/what-is-tradesnky", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about/board", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about/partners", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/about/skillup", priority: 0.6, changeFrequency: "monthly" },
   { path: "/insights", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/newsletter", priority: 0.5, changeFrequency: "yearly" },

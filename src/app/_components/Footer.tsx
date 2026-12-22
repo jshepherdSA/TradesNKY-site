@@ -29,6 +29,7 @@ const COLS: { h: string; links: { href: string; label: string }[] }[] = [
       { href: "/about/what-is-tradesnky", label: "Mission" },
       { href: "/insights", label: "Insights" },
       { href: "/about/board", label: "Board" },
+      { href: "/about/skillup", label: "skill UP" },
       { href: "/about/what-is-tradesnky", label: "Annual report" },
     ],
   },

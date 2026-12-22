@@ -172,6 +172,13 @@ const NAV_ITEMS: NavItem[] = [
             icon: Handshake,
             pillarColor: "var(--color-tnky-blue)",
           },
+          {
+            label: "skill UP",
+            description: "Our annual hands-on career exploration event.",
+            href: "/about/skillup",
+            icon: Zap,
+            pillarColor: "var(--color-tnky-blue)",
+          },
         ],
       },
     ],
