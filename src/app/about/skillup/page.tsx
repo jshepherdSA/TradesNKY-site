@@ -1,49 +1,30 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   Check,
-  ChevronDown,
-  Mail,
   MapPin,
   Zap,
 } from "lucide-react";
 import { FadeInSection } from "../../_components/fade-in-section";
-import { CtaCard as NewsletterBanner } from "../../_components/CtaCard";
 import { PATHS } from "../../students/pillars/data";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "skill UP | Trades NKY",
   description:
-    "skill UP is a one-day career exploration fair where Northern Kentucky middle school students step into real careers in the essential trades — presented by TradesNKY and Allied Construction Industries.",
+    "skill UP is a one-day career exploration fair where Northern Kentucky middle school students step into real careers in the essential trades — presented by TradesNKY.",
 };
 
 // Content sources:
-// - skilluptrades.org (Home, For Students & Families, For Schools, Become an
-//   Exhibitor, Contact), copied Dec 2026. Brand casing normalized to this
-//   site's style: "skill UP" mid-sentence, "Skill UP" at sentence start.
+// - skilluptrades.org (Home, For Students & Families, For Schools), copied
+//   Dec 2026. Kept purely informational per client: no event dates,
+//   registration/exhibitor/contact prompts, or promotions. Brand casing
+//   normalized to this site's style: "skill UP" mid-sentence, "Skill UP" at sentence start.
 // - The April 24, 2026 skill UP press release (2026 recap + quote).
 // TODO(client): the 2026 stats match the What is TradesNKY page; the press
 // release instead reports 1,150 students and 43 employers — confirm.
-
-const REGISTER_STUDENTS_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSdsdCZcOjSvc_alWusrGd3qxiYjv2FIy8H-Y8JOgYURRLSMDQ/viewform?usp=preview";
-const APPLY_TO_EXHIBIT_URL = "https://forms.office.com/r/ic19vSrzrW";
-const FAMILY_INFO_MAILTO =
-  "mailto:skillup@aci-construction.org?subject=skillUP%20Info%20Request&body=Hi!%20I%27m%20a%20student%20or%20family%20member%20of%20a%20student%20and%20am%20interested%20in%20knowing%20how%20my%20child%20can%20attend%20skill%20UP.%20I%20understand%20that%20students%20must%20be%20registered%20through%20their%20school%2C%20and%20I%27d%20like%20to%20provide%20our%20school%20more%20information.";
-const CONTACT_EMAIL = "bcousins@aci-construction.org";
-
-const JUMP_LINKS = [
-  { href: "#students-families", label: "Students & Families" },
-  { href: "#schools", label: "Schools" },
-  { href: "#exhibitors", label: "Exhibitors" },
-  { href: "#contact", label: "Contact" },
-];
 
 const STATS: { value: string; label: string }[] = [
   { value: "1,051", label: "students attended" },
@@ -79,74 +60,7 @@ const TRADE_AREAS: { slug: string; items: string[] }[] = [
   },
 ];
 
-const EXHIBITOR_FAQ: { q: string; a: ReactNode }[] = [
-  {
-    q: "What is the cost to exhibit?",
-    a: (
-      <>
-        <p>
-          There are no fees to exhibit. The investment in your student
-          experience, along with the time of your staff and leadership shows a
-          commitment and support that we appreciate.
-        </p>
-        <p>
-          Thanks to the generous support of the Spirit of Construction
-          Foundation and BE NKY, we are able to waive all exhibitor fees.
-        </p>
-      </>
-    ),
-  },
-  {
-    q: "What activity should we do as an exhibitor?",
-    a: "Your interactive exhibit should be fun, age-appropriate for middle school students, easy to understand, and quick to join.",
-  },
-  {
-    q: "Can we do a demonstration?",
-    a: "Safety demonstrations or professionally led explanations can be a good way to begin your activity, but the students should be involved, not just observing.",
-  },
-  {
-    q: "What size are the exhibit areas?",
-    a: "10’ x 20’ is the standard size, with an 8 ft table included. However, if you need more space or have special requirements, please let us know and we will work with you.",
-  },
-  {
-    q: "How long should my activity take?",
-    a: "Aim for 12–15-minute activities.",
-  },
-  {
-    q: "What size student groups will be coming through?",
-    a: "Groups will be approximately 10 students and a chaperone.",
-  },
-  {
-    q: "May I request to be adjacent to another exhibitor?",
-    a: "Yes, we’ll do our best to accommodate requests, but we cannot make guarantees.",
-  },
-  {
-    q: "How many staff members may I bring?",
-    a: (
-      <>
-        <p>
-          You may bring up to 6 staff members, or rotate staff through during
-          the day.
-        </p>
-        <p className="italic">
-          Note: all adults on campus will need to be registered with event
-          staff prior to the event.
-        </p>
-      </>
-    ),
-  },
-  {
-    q: "What can we hand out to students?",
-    a: "Small, branded items may be given to students (they will have an event bag). We discourage handing out food or candy.",
-  },
-];
-
 const PARTNERS: { role: string; name: string; website: string }[] = [
-  {
-    role: "Co-presenter",
-    name: "Allied Construction Industries",
-    website: "https://aci-web.com/",
-  },
   {
     role: "Host campus",
     name: "Gateway Community & Technical College",
@@ -165,9 +79,6 @@ const PARTNERS: { role: string; name: string; website: string }[] = [
 ];
 
 // ── Shared styles & helpers ─────────────────────────────────────────
-
-const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-pill bg-tnky-safety px-7 py-3.5 font-display font-bold text-button text-tnky-safety-ink shadow-tnky-safety transition-all duration-200 ease-tnky hover:-translate-y-px hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-blue focus-visible:ring-offset-2";
 
 const PROSE =
   "text-body font-medium leading-relaxed text-tnky-ink [text-wrap:pretty]";
@@ -236,27 +147,6 @@ function CheckList({ items }: { items: string[] }) {
   );
 }
 
-function ExternalButton({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={BTN_PRIMARY}
-    >
-      {children}
-      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
-  );
-}
-
 export default function SkillUpPage() {
   return (
     <main className="bg-tnky-cream">
@@ -308,21 +198,6 @@ export default function SkillUpPage() {
             </p>
           </div>
 
-          {/* In-page jump links to each audience section. */}
-          <nav aria-label="On this page" className="mt-10">
-            <ul className="flex flex-wrap gap-2">
-              {JUMP_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="inline-flex rounded-pill border border-tnky-white/40 px-4 py-2 font-display font-bold text-small text-tnky-white transition-colors hover:bg-tnky-white hover:text-tnky-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-safety"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
       </section>
 
@@ -441,24 +316,16 @@ export default function SkillUpPage() {
         </div>
       </FadeInSection>
 
-      {/* ── SKILL UP 2026 RECAP ─────────────────────────────────── */}
+      {/* ── BY THE NUMBERS ──────────────────────────────────────── */}
       <FadeInSection className="bg-tnky-blue">
         <div className="max-w-content mx-auto px-4 py-16 sm:px-8 md:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <SectionHeading eyebrow="skill UP 2026" light>
+              <SectionHeading eyebrow="By the Numbers" light>
                 A Day of Discovery at Gateway
               </SectionHeading>
 
               <ul className="mt-6 space-y-3 text-body font-medium text-tnky-white/90">
-                <li className="flex items-start gap-3">
-                  <CalendarDays
-                    className="mt-0.5 h-5 w-5 shrink-0 text-tnky-safety"
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
-                  April 16, 2026
-                </li>
                 <li className="flex items-start gap-3">
                   <MapPin
                     className="mt-0.5 h-5 w-5 shrink-0 text-tnky-safety"
@@ -483,13 +350,6 @@ export default function SkillUpPage() {
                 ))}
               </dl>
 
-              <Link
-                href="/insights/skillup-career-fair-gateway"
-                className="mt-10 inline-flex items-center gap-2 font-display font-bold text-button text-tnky-safety underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-white focus-visible:ring-offset-2 focus-visible:ring-offset-tnky-blue"
-              >
-                Read the full 2026 recap
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
             </div>
 
             <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border-4 border-tnky-safety shadow-tnky-2 lg:self-center">
@@ -545,20 +405,6 @@ export default function SkillUpPage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl bg-tnky-cream p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
-            <p className={cn("max-w-2xl", PROSE)}>
-              Students attend skill UP through their school. Want your child to
-              take part? Request more information and we&rsquo;ll help you
-              connect with your school.
-            </p>
-            <a
-              href={FAMILY_INFO_MAILTO}
-              className={cn(BTN_PRIMARY, "shrink-0")}
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              Request More Information
-            </a>
-          </div>
         </div>
       </FadeInSection>
 
@@ -583,20 +429,12 @@ export default function SkillUpPage() {
               opportunities earlier than ever.
             </p>
             <p>
-              <strong>TradesNKY</strong> and{" "}
-              <strong>Allied Construction Industries (ACI)</strong> have
-              partnered to produce skill UP, giving students the chance to
+              <strong>TradesNKY</strong> produces skill UP, giving students the chance to
               explore essential trades, discover career pathways they may not
               have considered, and connect what they learn in school to the real
               world.
             </p>
           </div>
-          <div className="mt-8">
-            <ExternalButton href={REGISTER_STUDENTS_URL}>
-              Register Your Students
-            </ExternalButton>
-          </div>
-
           <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-tnky-edge bg-tnky-white p-6 shadow-tnky-1 md:p-8">
               <SubHeading>Why Skill UP Matters for Students</SubHeading>
@@ -699,131 +537,18 @@ export default function SkillUpPage() {
         </figure>
       </FadeInSection>
 
-      {/* ── FOR EXHIBITORS ──────────────────────────────────────── */}
-      <FadeInSection className="bg-tnky-white">
-        <div
-          id="exhibitors"
-          className="max-w-content mx-auto scroll-mt-[var(--nav-h,64px)] px-4 py-16 sm:px-8 md:py-20"
-        >
-          <SectionHeading eyebrow="Make an Impact as an Exhibitor">
-            Apply to Exhibit at Skill UP
-          </SectionHeading>
-          <div className={cn("mt-6 max-w-3xl space-y-4", PROSE)}>
-            <p className="font-bold">
-              Create an Interactive Experience Students Will Remember
-            </p>
-            <p>
-              skill UP is a large-scale, industry-led career exploration event
-              for <strong>Northern Kentucky middle school students</strong> —
-              made possible through an{" "}
-              <strong>Allied Construction Industries (ACI)</strong> and{" "}
-              <strong>TradesNKY</strong> partnership.
-            </p>
-            <p>
-              We invite companies and organizations in the essential trades to{" "}
-              <strong>apply to exhibit</strong> by proposing an{" "}
-              <strong>interactive, experience-based activity</strong>{" "}
-              that will capture students&rsquo; attention and introduce them to real
-              career pathways in an engaging way.
-            </p>
-          </div>
-          <div className="mt-8">
-            <ExternalButton href={APPLY_TO_EXHIBIT_URL}>
-              Apply to Exhibit Here
-            </ExternalButton>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-tnky-edge bg-tnky-cream p-6 shadow-tnky-1 md:p-8">
-              <SubHeading>Exhibitor Selection</SubHeading>
-              <p className={cn("mt-4", PROSE)}>
-                Exhibitor participation is <strong>application-based</strong>.
-                Exhibitors will be selected to ensure the event delivers the
-                highest-value student experience and includes a strong mix of
-                industries.
-              </p>
-              <p className="mt-6 font-display font-bold text-body text-tnky-ink">
-                We&rsquo;re looking for activities that are:
-              </p>
-              <CheckList
-                items={[
-                  "engaging for middle school students",
-                  "easy to understand and quick to join",
-                  "interactive, experience-based, and safe",
-                  "led by professionals who can encourage participation and answer questions",
-                  "designed to keep students involved (not just observing)",
-                ]}
-              />
-            </div>
-
-            <div className="flex flex-col gap-6">
-              <div className="rounded-2xl border border-tnky-edge bg-tnky-cream p-6 shadow-tnky-1 md:p-8">
-                <SubHeading>What to Expect</SubHeading>
-                <p className={cn("mt-4", PROSE)}>
-                  Selected exhibitors can expect:
-                </p>
-                <CheckList
-                  items={[
-                    "structured student rotations — 12–15 mins each",
-                    "dedicated space for your activity",
-                    "high participation and strong engagement",
-                    "on-site support from TradesNKY + ACI staff",
-                  ]}
-                />
-              </div>
-              <div className="rounded-2xl bg-tnky-blue p-6 text-tnky-white shadow-tnky-2 md:p-8">
-                <h3 className="font-display italic font-extrabold text-card-title text-tnky-white">
-                  Ready to Exhibit?
-                </h3>
-                <p className="mt-3 text-body font-medium leading-relaxed text-tnky-white/85 [text-wrap:pretty]">
-                  If your organization is ready to create an engaging experience
-                  students will remember, we&rsquo;d love to help.
-                </p>
-                <div className="mt-6">
-                  <ExternalButton href={APPLY_TO_EXHIBIT_URL}>
-                    Apply to Exhibit Here
-                  </ExternalButton>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Exhibitor FAQ — native disclosure widgets, no JS needed. */}
-          <div className="mt-14">
-            <SubHeading>Frequently Asked Questions</SubHeading>
-            <div className="mt-6 divide-y divide-tnky-edge rounded-2xl border border-tnky-edge bg-tnky-white shadow-tnky-1">
-              {EXHIBITOR_FAQ.map(({ q, a }) => (
-                <details key={q} className="group px-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display font-bold text-body text-tnky-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-blue [&::-webkit-details-marker]:hidden">
-                    {q}
-                    <ChevronDown
-                      className="h-5 w-5 shrink-0 text-tnky-blue transition-transform duration-200 group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <div className="space-y-3 pb-5 text-body font-medium leading-relaxed text-tnky-mute [text-wrap:pretty]">
-                    {typeof a === "string" ? <p>{a}</p> : a}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </FadeInSection>
-
       {/* ── PARTNERS ────────────────────────────────────────────── */}
       <FadeInSection className="bg-tnky-cream">
         <div className="max-w-content mx-auto px-4 py-16 sm:px-8 md:py-20">
           <SectionHeading eyebrow="Partners">
-            A Partnership Between TradesNKY and ACI
+            The Partners Behind skill UP
           </SectionHeading>
           <p className={cn("mt-6 max-w-3xl", PROSE)}>
-            skill UP is developed by TradesNKY and Allied Construction
-            Industries to give young people line of sight and access to
+            skill UP is developed by TradesNKY to give young people line of sight and access to
             rewarding careers in the skilled trades — and to build a strong
             pipeline of talent for the region&apos;s employers.
           </p>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PARTNERS.map((p) => (
               <li key={p.name}>
                 <a
@@ -850,42 +575,6 @@ export default function SkillUpPage() {
         </div>
       </FadeInSection>
 
-      {/* ── CONTACT ─────────────────────────────────────────────── */}
-      <FadeInSection className="bg-tnky-white">
-        <div
-          id="contact"
-          className="max-w-content mx-auto grid scroll-mt-[var(--nav-h,64px)] grid-cols-1 gap-8 px-4 py-16 sm:px-8 md:grid-cols-2 md:items-center md:py-20"
-        >
-          <div>
-            <SectionHeading eyebrow="Contact">
-              Questions About skill UP?
-            </SectionHeading>
-            <p className={cn("mt-6 max-w-xl", PROSE)}>
-              We&rsquo;re happy to answer questions about skill UP, connect with
-              your school, or provide more information about this event.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-tnky-edge bg-tnky-cream p-6 shadow-tnky-1 md:p-8">
-            <p className="font-display font-extrabold text-card-title text-tnky-ink">
-              Brittney Cousins
-            </p>
-            <p className="mt-1 text-body font-medium text-tnky-mute">
-              Director, Workforce Solutions
-              <br />
-              Allied Construction Industries
-            </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-5 inline-flex items-center gap-2 font-display font-bold text-button text-tnky-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-blue"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-        </div>
-      </FadeInSection>
-
-      <NewsletterBanner />
     </main>
   );
 }

@@ -501,7 +501,7 @@ export const INSIGHTS: Insight[] = [
       },
       {
         type: "p",
-        text: "Hosted in partnership with TradesNKY and Allied Construction Industries (ACI), with support from the Spirit of Construction Foundation and BE NKY, the event highlighted the critical role of early career exposure in building the region’s future workforce.",
+        text: "Hosted by TradesNKY, with support from the Spirit of Construction Foundation and BE NKY, the event highlighted the critical role of early career exposure in building the region’s future workforce.",
       },
       {
         type: "p",
@@ -525,10 +525,6 @@ export const INSIGHTS: Insight[] = [
       {
         type: "p",
         text: "As workforce demand continues to rise, initiatives like skill UP play a vital role in closing awareness gaps and inspiring the next generation to pursue the high-paying, in-demand career pathways in their communities.",
-      },
-      {
-        type: "p",
-        text: "“Allied Construction Industries developed this event in partnership with TradesNKY at Gateway to provide young people with line of sight and access to rewarding careers in the skilled trades,” said Jordan Vogel, Executive Director of Allied Construction Industries. “With 500-member companies, ACI is keenly aware of the need to be laser-focused on building a strong pipeline of talent for the region’s employers. Creating this event lets us deliver on both these fronts.”",
       },
       { type: "p", text: "Event highlights included:" },
       {
