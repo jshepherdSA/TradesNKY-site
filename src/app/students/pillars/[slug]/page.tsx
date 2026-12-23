@@ -3,6 +3,52 @@ import { notFound } from "next/navigation";
 import { PATHS, PATH_SLUGS } from "../data";
 import { OccupationMarquee, RotatingWord } from "../_components/pillar-hero-fx";
 import { CtaCard as NewsletterBanner } from "../../../_components/CtaCard";
+import { Info } from "lucide-react";
+
+/** Hover/focus box above a career card: starting (10th pct) → experienced
+ *  (90th pct) annual earnings. CSS-only so the page stays a server component. */
+function WageRangeBox({
+  start,
+  experienced,
+  bgClass,
+}: {
+  start: string;
+  experienced: string;
+  bgClass: string;
+}) {
+  return (
+    <div
+      className="pointer-events-none absolute inset-x-4 bottom-full z-20 mb-3 translate-y-1 opacity-0 transition-all duration-200 ease-tnky group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 motion-reduce:transition-none"
+    >
+      <div className="rounded-lg bg-tnky-ink p-4 text-tnky-white shadow-tnky-3">
+        <p className="font-display font-bold uppercase tracking-tag text-micro text-tnky-white/70">
+          Annual wage range
+        </p>
+        <div className="mt-2 flex items-end justify-between gap-3">
+          <div>
+            <p className="font-display font-tnky-black italic text-card-title leading-none">
+              {start}
+            </p>
+            <p className="mt-1 text-micro text-tnky-white/70">Starting</p>
+          </div>
+          <div className="text-right">
+            <p className="font-display font-tnky-black italic text-card-title leading-none">
+              {experienced}
+            </p>
+            <p className="mt-1 text-micro text-tnky-white/70">Experienced</p>
+          </div>
+        </div>
+        <div className="mt-3 h-1.5 rounded-pill bg-tnky-white/15">
+          <div className={`h-full w-full rounded-pill ${bgClass} opacity-90`} />
+        </div>
+        <p className="mt-2 text-[0.6875rem] leading-snug text-tnky-white/60">
+          10th to 90th percentile of annual earnings
+        </p>
+      </div>
+      <div className="mx-auto h-0 w-0 border-x-8 border-t-8 border-x-transparent border-t-tnky-ink" />
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return PATH_SLUGS.map((slug) => ({ slug }));
@@ -87,13 +133,19 @@ export default async function PillarPage({
             {path.careers.map((career) => (
               <article
                 key={career.title}
-                className="flex h-full flex-col rounded-lg border border-tnky-edge bg-tnky-white p-6 shadow-tnky-2"
+                // Focusable when it has a range so keyboard and touch users
+                // can open the wage box too (tap focuses it on mobile).
+                tabIndex={career.wageRange ? 0 : undefined}
+                className="group relative flex h-full flex-col rounded-lg border border-tnky-edge bg-tnky-white p-6 shadow-tnky-2 transition-shadow duration-200 ease-tnky hover:z-10 hover:shadow-tnky-3 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tnky-blue focus-visible:ring-offset-2"
               >
                 <h3 className="font-display font-extrabold leading-tight text-card-title text-tnky-ink">
                   {career.title}
                 </h3>
-                <p className="mt-3 font-display font-bold uppercase tracking-tag text-micro text-tnky-mute">
+                <p className="mt-3 flex items-center gap-1.5 font-display font-bold uppercase tracking-tag text-micro text-tnky-mute">
                   Mean annual wage
+                  {career.wageRange && (
+                    <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
                 </p>
                 <p
                   className={`mt-0.5 font-display font-tnky-black italic text-stat-md ${path.textClass}`}
@@ -103,16 +155,25 @@ export default async function PillarPage({
                 <p className="mt-3 text-small leading-relaxed text-tnky-mute [text-wrap:pretty]">
                   {career.description}
                 </p>
+
+                {career.wageRange && (
+                  <WageRangeBox
+                    start={career.wageRange.start}
+                    experienced={career.wageRange.experienced}
+                    bgClass={path.bgClass}
+                  />
+                )}
               </article>
             ))}
           </div>
 
           <p className="mt-8 max-w-3xl text-mini leading-relaxed text-tnky-mute [text-wrap:pretty]">
             <span className="font-bold text-tnky-ink">Mean Annual Wage:</span>{" "}
-            The average amount workers in this career earn each year. Your
-            starting pay and future earnings may be higher or lower depending on
-            your experience, certifications, employer, location, and overtime
-            opportunities.
+            The average amount workers in this career earn each year. Hover
+            over (or tap) a career to see the range from starting pay (10th
+            percentile) to experienced earnings (90th percentile). Your pay may
+            be higher or lower depending on your experience, certifications,
+            employer, location, and overtime opportunities.
           </p>
         </div>
       </section>
@@ -166,8 +227,11 @@ export default async function PillarPage({
       <section className="bg-tnky-cream">
         <div className="max-w-content mx-auto px-4 py-6 sm:px-8">
           <p className="text-center text-mini font-medium leading-relaxed text-tnky-mute [text-wrap:pretty]">
-            Source: Wage and job numbers on this page are from the State of
-            Kentucky, via the Kentucky Center for Statistics (KYSTATS):{" "}
+            Source: Wage figures are from Lightcast
+            {path.careers.some((c) => !c.wageRange) &&
+              " (where Lightcast data is unavailable, from KYSTATS)"}
+            . Job numbers are from the State of Kentucky, via the Kentucky
+            Center for Statistics (KYSTATS):{" "}
             <a
               href="https://kystats.ky.gov/"
               target="_blank"

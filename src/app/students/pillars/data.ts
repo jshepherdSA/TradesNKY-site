@@ -9,8 +9,13 @@ import {
 
 export type CareerCard = {
   title: string;
-  /** Annual wage, client-provided (Pillars + Data). */
+  /** Mean annual wage — Lightcast Avg. Annual Earnings (TradesNKY
+   *  Occupational Data sheet, col F). Wind Turbine / Substation / Relay keep
+   *  the earlier KYSTATS figure because Lightcast suppresses those SOCs. */
   wage: string;
+  /** Starting (10th percentile, col I) to experienced (90th percentile,
+   *  col L) annual earnings, from the same sheet. Omitted where suppressed. */
+  wageRange?: { start: string; experienced: string };
   description: string;
 };
 
@@ -69,43 +74,50 @@ export const PATHS: Record<string, PathData> = {
     careers: [
       {
         title: "Electrician",
-        wage: "$67,328 / yr",
+        wage: "$67,644 / yr",
+        wageRange: { start: "$38,349", experienced: "$98,513" },
         description:
           "Install and maintain the wiring, lighting, and power systems in homes, plants, and job sites.",
       },
       {
         title: "Carpenter",
-        wage: "$56,192 / yr",
+        wage: "$64,042 / yr",
+        wageRange: { start: "$33,555", experienced: "$88,738" },
         description:
           "Frame, finish, and build structures from blueprints — residential through commercial.",
       },
       {
         title: "Plumber",
-        wage: "$62,208 / yr",
+        wage: "$76,916 / yr",
+        wageRange: { start: "$49,691", experienced: "$111,867" },
         description:
           "Run and repair the water, gas, and drainage systems every building depends on.",
       },
       {
         title: "HVAC Technician",
-        wage: "$67,840 / yr",
+        wage: "$57,846 / yr",
+        wageRange: { start: "$35,158", experienced: "$82,897" },
         description:
           "Install and service the heating, cooling, and ventilation systems that run year-round.",
       },
       {
         title: "Construction Project Manager",
-        wage: "$110,812 / yr",
+        wage: "$85,766 / yr",
+        wageRange: { start: "$24,069", experienced: "$156,444" },
         description:
           "Plan, budget, and run job sites from groundbreaking through final handover.",
       },
       {
         title: "Ironworker",
-        wage: "$60,160 / yr",
+        wage: "$64,245 / yr",
+        wageRange: { start: "$43,659", experienced: "$86,726" },
         description:
           "Assemble the structural steel skeletons behind bridges, plants, and high-rises.",
       },
       {
         title: "Welder",
-        wage: "$56,064 / yr",
+        wage: "$63,467 / yr",
+        wageRange: { start: "$42,944", experienced: "$84,800" },
         description:
           "Join the steel and metal assemblies behind structures, bridges, and building systems.",
       },
@@ -138,37 +150,43 @@ export const PATHS: Record<string, PathData> = {
     careers: [
       {
         title: "CNC Machinist",
-        wage: "$58,112 / yr",
+        wage: "$65,367 / yr",
+        wageRange: { start: "$43,650", experienced: "$87,180" },
         description:
           "Program and run the precision machines that cut metal parts to exact spec.",
       },
       {
         title: "Welder",
-        wage: "$56,064 / yr",
+        wage: "$63,467 / yr",
+        wageRange: { start: "$42,944", experienced: "$84,800" },
         description:
           "Join metal for everything from auto components to structural assemblies.",
       },
       {
         title: "Production Supervisor",
-        wage: "$77,971 / yr",
+        wage: "$86,208 / yr",
+        wageRange: { start: "$53,766", experienced: "$120,370" },
         description:
           "Lead the crews and processes that keep a production line running safely and on schedule.",
       },
       {
         title: "Industrial Maintenance Technician",
-        wage: "$57,216 / yr",
+        wage: "$66,829 / yr",
+        wageRange: { start: "$46,885", experienced: "$87,944" },
         description:
           "Keep plant equipment running — mechanical, electrical, and hydraulic systems.",
       },
       {
         title: "Tool & Die Maker",
-        wage: "$62,208 / yr",
+        wage: "$75,407 / yr",
+        wageRange: { start: "$50,593", experienced: "$104,381" },
         description:
           "Build and repair the molds, jigs, and dies that shape manufactured goods.",
       },
       {
         title: "Quality Inspector",
-        wage: "$48,431 / yr",
+        wage: "$45,982 / yr",
+        wageRange: { start: "$32,337", experienced: "$64,380" },
         description:
           "Measure, test, and certify that parts meet tolerance before they ship.",
       },
@@ -201,37 +219,43 @@ export const PATHS: Record<string, PathData> = {
     careers: [
       {
         title: "CDL Truck Driver",
-        wage: "$72,091 / yr",
+        wage: "$57,566 / yr",
+        wageRange: { start: "$38,106", experienced: "$78,260" },
         description:
           "Haul freight across the region and the country on local and long-haul routes.",
       },
       {
         title: "Diesel Mechanic",
-        wage: "$64,768 / yr",
+        wage: "$64,506 / yr",
+        wageRange: { start: "$44,107", experienced: "$87,330" },
         description:
           "Diagnose and repair the engines and systems that keep fleets on the road.",
       },
       {
         title: "Logistics Coordinator",
-        wage: "$78,686 / yr",
+        wage: "$78,774 / yr",
+        wageRange: { start: "$48,020", experienced: "$114,182" },
         description:
           "Schedule shipments and route freight so it arrives on time and on budget.",
       },
       {
         title: "Warehouse Supervisor",
-        wage: "$77,971 / yr",
+        wage: "$73,444 / yr",
+        wageRange: { start: "$51,434", experienced: "$104,131" },
         description:
           "Lead the teams that receive, store, and ship goods through NKY's distribution centers.",
       },
       {
         title: "Air Traffic Controller",
-        wage: "$134,528 / yr",
+        wage: "$126,481 / yr",
+        wageRange: { start: "$53,237", experienced: "$179,709" },
         description:
           "Direct aircraft safely through the region's airspace and runways.",
       },
       {
         title: "Supply Chain Analyst",
-        wage: "$50,628 / yr",
+        wage: "$78,774 / yr",
+        wageRange: { start: "$48,020", experienced: "$114,182" },
         description:
           "Use data to cut cost and delay out of how goods move from origin to dock.",
       },
@@ -270,13 +294,15 @@ export const PATHS: Record<string, PathData> = {
     careers: [
       {
         title: "Electrical Lineworker",
-        wage: "$57,088 / yr",
+        wage: "$79,802 / yr",
+        wageRange: { start: "$51,687", experienced: "$106,667" },
         description:
           "Build and repair the overhead and underground lines that carry power to the region.",
       },
       {
         title: "Power Plant Operator",
-        wage: "$85,504 / yr",
+        wage: "$100,440 / yr",
+        wageRange: { start: "$69,422", experienced: "$122,660" },
         description:
           "Control and monitor the equipment that generates electricity around the clock.",
       },
@@ -294,7 +320,8 @@ export const PATHS: Record<string, PathData> = {
       },
       {
         title: "Gas Utility Technician",
-        wage: "$52,736 / yr",
+        wage: "$66,102 / yr",
+        wageRange: { start: "$45,559", experienced: "$98,132" },
         description:
           "Install, inspect, and service the natural-gas distribution network.",
       },
@@ -339,37 +366,43 @@ export const PATHS: Record<string, PathData> = {
     careers: [
       {
         title: "Facilities Maintenance Technician",
-        wage: "$45,839 / yr",
+        wage: "$52,100 / yr",
+        wageRange: { start: "$32,542", experienced: "$75,273" },
         description:
           "Keep buildings, systems, and grounds safe, clean, and running every day.",
       },
       {
         title: "Firefighter / EMT",
-        wage: "$44,755 / yr",
+        wage: "$51,558 / yr",
+        wageRange: { start: "$33,272", experienced: "$71,516" },
         description:
           "Respond to emergencies and protect Northern Kentucky communities.",
       },
       {
         title: "Cybersecurity Analyst",
-        wage: "$115,632 / yr",
+        wage: "$117,840 / yr",
+        wageRange: { start: "$70,497", experienced: "$170,977" },
         description:
           "Defend the networks and data that regional employers and agencies rely on.",
       },
       {
         title: "Water Treatment Operator",
-        wage: "$60,928 / yr",
+        wage: "$69,419 / yr",
+        wageRange: { start: "$48,514", experienced: "$90,739" },
         description:
           "Run and monitor the plants that keep public drinking water safe.",
       },
       {
         title: "Detectives and Criminal Investigators",
-        wage: "$90,937 / yr",
+        wage: "$96,420 / yr",
+        wageRange: { start: "$59,391", experienced: "$159,558" },
         description:
           "Investigate crimes and gather the evidence that keeps communities safe.",
       },
       {
         title: "Police Patrol Officer",
-        wage: "$67,916 / yr",
+        wage: "$71,868 / yr",
+        wageRange: { start: "$49,267", experienced: "$91,786" },
         description:
           "Protect and serve neighborhoods through everyday public-safety response.",
       },
