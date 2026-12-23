@@ -12,17 +12,19 @@ import { PATHS } from "../../students/pillars/data";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "skill UP | Trades NKY",
+  title: "Skill UP | Trades NKY",
   description:
-    "skill UP is a one-day career exploration fair where Northern Kentucky middle school students step into real careers in the essential trades — presented by TradesNKY.",
+    "Skill UP is a one-day career exploration fair where Northern Kentucky middle school students step into real careers in the essential trades — presented by TradesNKY.",
 };
 
 // Content sources:
 // - skilluptrades.org (Home, For Students & Families, For Schools), copied
-//   Dec 2026. Kept purely informational per client: no event dates,
+//   Dec 2026. Kept purely informational per client: no event dates
+//   (the 2026 label on the stats and video is intentional), no
 //   registration/exhibitor/contact prompts, or promotions. Brand casing
 //   normalized to this site's style: "skill UP" mid-sentence, "Skill UP" at sentence start.
-// - The April 24, 2026 skill UP press release (2026 recap + quote).
+// - The April 24, 2026 skill UP press release (quote and the "20+ trade
+//   sectors" stat).
 // TODO(client): the 2026 stats match the What is TradesNKY page; the press
 // release instead reports 1,150 students and 43 employers — confirm.
 
@@ -214,7 +216,7 @@ export default function SkillUpPage() {
                 that power our region.
               </p>
               <p>
-                skill UP is a one-day exploration fair where middle school
+                Skill UP is a one-day exploration fair where middle school
                 students get to <strong>step into real careers</strong> and try
                 interactive activities led by professionals who do this work
                 every day.
@@ -228,7 +230,7 @@ export default function SkillUpPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <figure className="lg:col-span-6">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl border-4 border-tnky-safety bg-tnky-ink shadow-tnky-2">
               <video
                 className="h-full w-full object-cover"
@@ -240,7 +242,10 @@ export default function SkillUpPage() {
                 <source src="/videos/skillup.mp4" type="video/mp4" />
               </video>
             </div>
-          </div>
+            <figcaption className="mt-4 text-small font-medium leading-relaxed text-tnky-mute [text-wrap:pretty]">
+              Learn more about skill UP through this recap video from 2026.
+            </figcaption>
+          </figure>
         </div>
 
         <div className="max-w-content mx-auto px-4 pb-16 sm:px-8 md:pb-20">
@@ -249,7 +254,7 @@ export default function SkillUpPage() {
             <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
               <div className={PROSE}>
                 <p>
-                  skill UP introduces students to{" "}
+                  Skill UP introduces students to{" "}
                   <strong>essential, in-demand careers</strong> that help build
                   and power our communities — from construction and skilled
                   trades to logistics, engineering, and manufacturing.
@@ -321,7 +326,7 @@ export default function SkillUpPage() {
         <div className="max-w-content mx-auto px-4 py-16 sm:px-8 md:py-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <SectionHeading eyebrow="By the Numbers" light>
+              <SectionHeading eyebrow="Skill UP 2026 By the Numbers" light>
                 A Day of Discovery at Gateway
               </SectionHeading>
 
@@ -381,7 +386,7 @@ export default function SkillUpPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
             <div>
-              <SubHeading>skill UP helps students:</SubHeading>
+              <SubHeading>Skill UP helps students:</SubHeading>
               <CheckList
                 items={[
                   "Discover careers they may never have heard of",
@@ -450,7 +455,7 @@ export default function SkillUpPage() {
                 ]}
               />
               <p className={cn("mt-6", PROSE)}>
-                skill UP helps students make those connections in a way that is
+                Skill UP helps students make those connections in a way that is
                 engaging and memorable — by putting them{" "}
                 <strong>in the action</strong>, not just in the audience.
               </p>
@@ -472,7 +477,7 @@ export default function SkillUpPage() {
                 Experience-Based Learning That Sparks Curiosity
               </SubHeading>
               <p className={cn("mt-4", PROSE)}>
-                skill UP is designed to support the kind of learning that
+                Skill UP is designed to support the kind of learning that
                 students respond to best:{" "}
                 <strong>
                   interactive, high-interest, and built around discovery.
@@ -544,9 +549,12 @@ export default function SkillUpPage() {
             The Partners Behind skill UP
           </SectionHeading>
           <p className={cn("mt-6 max-w-3xl", PROSE)}>
-            skill UP is developed by TradesNKY to give young people line of sight and access to
-            rewarding careers in the skilled trades — and to build a strong
-            pipeline of talent for the region&apos;s employers.
+            Skill UP is developed by TradesNKY to give young people line of
+            sight and access to rewarding careers in the skilled trades — and to
+            build a strong pipeline of talent for the region&apos;s employers.
+          </p>
+          <p className={cn("mt-4 max-w-3xl", PROSE, "font-bold")}>
+            Thank you to our partners for helping make skill UP possible.
           </p>
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PARTNERS.map((p) => (
