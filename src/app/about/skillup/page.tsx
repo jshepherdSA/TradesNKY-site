@@ -25,11 +25,12 @@ export const metadata: Metadata = {
 //   normalized to this site's style: "skill UP" mid-sentence, "Skill UP" at sentence start.
 // - The April 24, 2026 skill UP press release (quote and the "20+ trade
 //   sectors" stat).
-// TODO(client): the 2026 stats match the What is TradesNKY page; the press
-// release instead reports 1,150 students and 43 employers — confirm.
+// 2026 stats: client chose the larger of the conflicting figures (Dec 2026):
+// 1,150 students (press release) and 45+ exhibitors (press release says 43
+// employers). Keep in sync with the What is TradesNKY page.
 
 const STATS: { value: string; label: string }[] = [
-  { value: "1,051", label: "students attended" },
+  { value: "1,150", label: "students attended" },
   { value: "45+", label: "exhibitors" },
   { value: "20+", label: "trade sectors" },
 ];

@@ -416,7 +416,7 @@ export default function WhatIsTradesNkyPage() {
               <dl className="mt-3 flex flex-wrap gap-x-12 gap-y-4">
                 <div>
                   <dt className="font-display font-tnky-black text-stat-lg leading-none text-tnky-white">
-                    1,051
+                    1,150
                   </dt>
                   <dd className="mt-1 text-small font-medium text-tnky-white/70">
                     students attended
